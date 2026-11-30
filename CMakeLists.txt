@@ -324,6 +324,10 @@ endif()
 set(RANDOMX_INCLUDE "${CMAKE_CURRENT_SOURCE_DIR}/src" CACHE STRING "RandomX Include path")
 
 add_library(randomx ${randomx_sources})
+set_target_properties(randomx PROPERTIES
+    VERSION   2.0.1
+    SOVERSION 2
+)
 
 if(TARGET generate-asm)
   add_dependencies(randomx generate-asm)
